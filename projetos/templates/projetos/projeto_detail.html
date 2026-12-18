@@ -23,6 +23,12 @@
             <dd>{{ projeto.orientador }}</dd>
         </div>
         <div>
+        {% if projeto.banner %}
+            <img src="{{ projeto.banner.url }}" alt="{{ projeto.titulo }}">
+        {% else %}
+            <div class="banner sem-imagem">Projeto sem banner</div>
+        {% endif %}
+        <div>
             <dt>Coorientador</dt>
             <dd>{{ projeto.coorientador|default:"Não possui" }}</dd>
         </div>
@@ -58,8 +64,10 @@
     </div>
 
     <!-- Os botões Editar e Excluir só devem aparecer para o autor do projeto -->
-    <div class="acoes">
-        <a class="botao" href="#">Editar</a>
-        <a class="botao perigo" href="#">Excluir</a>
-    </div>
+    {% if user.is_authenticated and  projeto.autor == user.username %}
+        <div class="acoes">
+            <a class="botao" href="{% url 'projetos:editar' projeto.pk %}">Editar</a>
+            <a class="botao perigo" href="{% url 'projetos:excluir' projeto.pk %}">Excluir</a>
+        </div>
+    {% endif %}
 {% endblock %}

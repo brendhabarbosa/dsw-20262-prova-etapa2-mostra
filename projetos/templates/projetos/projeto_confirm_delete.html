@@ -11,7 +11,8 @@
         <p class="descricao">Tem certeza de que deseja excluir o projeto <strong>{{ object.titulo }}</strong> e os seus integrantes? Esta ação não pode ser desfeita.</p>
     </header>
 
-    <form method="post">
+    <form method="post" action="{% url 'projetos:excluir' object.pk %}">
+        {% crrf_token %}
         <div class="acoes">
             <button class="botao perigo" type="submit">Confirmar exclusão</button>
             <a class="botao secundario" href="{% url 'projetos:detalhe' object.pk %}">Cancelar</a>

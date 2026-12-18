@@ -70,6 +70,8 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'mostra.wsgi.application'
 
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / "media"
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
@@ -80,6 +82,10 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+LOGIN_URL = "contas:login"
+LOGIN_REDIRECT_URL = "projetos:index"
+LOGOUT_URL = "projetos:index"
 
 
 # Password validation
